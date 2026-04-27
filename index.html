@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Портфоліо — Таргетолог</title>
+  <style>
+    :root{--bg:#0d0d0d;--card:#1c1c1c;--border:#2a2a2a;--accent:#ff6b35;--accent2:#ffba08;--text:#f0f0f0;--muted:#888;--green:#4ade80}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;line-height:1.6}
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;background:radial-gradient(ellipse at 50% 0%,#ff6b3520 0%,transparent 60%);position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,107,53,.03) 60px,rgba(255,107,53,.03) 61px),repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,107,53,.03) 60px,rgba(255,107,53,.03) 61px)}
+    .badge{display:inline-block;background:rgba(255,107,53,.15);border:1px solid rgba(255,107,53,.4);color:var(--accent);padding:6px 18px;border-radius:50px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;position:relative}
+    .hero h1{font-size:clamp(2.4rem,6vw,5rem);font-weight:800;line-height:1.1;max-width:900px;position:relative}
+    .hero h1 span{color:var(--accent)}
+    .hero p{margin-top:20px;font-size:1.1rem;color:var(--muted);max-width:600px;position:relative}
+    .hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:56px;position:relative}
+    .stat-chip{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 32px;text-align:center}
+    .stat-chip .val{font-size:2rem;font-weight:800;color:var(--accent)}
+    .stat-chip .lbl{font-size:.75rem;color:var(--muted);margin-top:4px}
+    section{max-width:1240px;margin:0 auto;padding:60px 20px}
+    .section-title{font-size:1.5rem;font-weight:700;margin-bottom:40px;display:flex;align-items:center;gap:12px}
+    .section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+    .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:.25s;position:relative;overflow:hidden}
+    .card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,107,53,.15)}
+    .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:.25s}
+    .card:hover::before{opacity:1}
+    .card-niche{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:4px 12px;border-radius:50px;width:fit-content;background:rgba(255,107,53,.12);color:var(--accent);border:1px solid rgba(255,107,53,.25)}
+    .card-niche.green{background:rgba(74,222,128,.12);color:var(--green);border-color:rgba(74,222,128,.25)}
+    .card-niche.blue{background:rgba(96,165,250,.12);color:#60a5fa;border-color:rgba(96,165,250,.25)}
+    .card-niche.purple{background:rgba(167,139,250,.12);color:#a78bfa;border-color:rgba(167,139,250,.25)}
+    .card-niche.yellow{background:rgba(255,186,8,.12);color:var(--accent2);border-color:rgba(255,186,8,.25)}
+    .card h3{font-size:1.05rem;font-weight:700;line-height:1.3}
+    .card-desc{font-size:.88rem;color:var(--muted)}
+    .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:rgba(255,255,255,.03);border-radius:12px;padding:14px}
+    .metric .m-val{font-size:1.2rem;font-weight:800;color:var(--accent2)}
+    .metric .m-lbl{font-size:.72rem;color:var(--muted);margin-top:2px}
+    .metric.wide{grid-column:span 2}
+    .featured-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+    .featured-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;transition:.25s}
+    .featured-card:hover{border-color:var(--accent2);transform:translateY(-4px);box-shadow:0 16px 48px rgba(255,186,8,.1)}
+    .featured-card .big-num{font-size:3rem;font-weight:900;color:var(--accent);line-height:1}
+    .featured-card .big-num span{font-size:1.4rem;color:var(--accent2)}
+    .services{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+    .srv{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:.2s}
+    .srv:hover{border-color:var(--accent)}
+    .srv-icon{font-size:2rem;margin-bottom:12px}
+    .srv h4{font-weight:700;margin-bottom:6px}
+    .srv p{font-size:.85rem;color:var(--muted)}
+    .cta-section{background:linear-gradient(135deg,var(--card) 0%,#1f1310 100%);border:1px solid rgba(255,107,53,.3);border-radius:28px;padding:60px 40px;text-align:center;margin:60px auto;max-width:860px}
+    .cta-section h2{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;margin-bottom:12px}
+    .cta-section p{color:var(--muted);margin-bottom:32px}
+    .btn{display:inline-block;background:var(--accent);color:#fff;padding:16px 40px;border-radius:50px;font-size:1rem;font-weight:700;text-decoration:none;transition:.2s}
+    .btn:hover{background:#ff8c5c;transform:scale(1.04)}
+    footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+  </style>
+</head>
+<body>
+<div class="hero">
+  <div class="badge">&#127919; Таргетолог &middot; Трафік-менеджер &middot; SEO</div>
+  <h1>Результати,<br>які <span>говорять самі</span><br>за себе</h1>
+  <p>Понад 40 успішних кейсів у нішах від нерухомості до онлайн-освіти. Реклама, що окупає себе в десятки разів.</p>
+  <div class="hero-stats">
+    <div class="stat-chip"><div class="val">$200k+</div><div class="lbl">Рекламних бюджетів</div></div>
+    <div class="stat-chip"><div class="val">40+</div><div class="lbl">Кейсів у портфоліо</div></div>
+    <div class="stat-chip"><div class="val">2181%</div><div class="lbl">Макс. окупність</div></div>
+    <div class="stat-chip"><div class="val">10+</div><div class="lbl">Ніш та ринків</div></div>
+  </div>
+</div>
+<section>
+  <h2 class="section-title">&#127942; Топ результати</h2>
+  <div class="featured-grid">
+    <div class="featured-card"><span class="card-niche purple">Онлайн-освіта</span><div><div class="big-num">$105 803 <span>за 30 днів</span></div><h3 style="margin-top:10px">Міжнародна онлайн-школа масажу EXPERT</h3></div><p class="card-desc">Трафік одночасно в 6 країнах. Тестування воронок і креативів під кожен ринок окремо.</p><div class="metrics"><div class="metric"><div class="m-val">$4 850</div><div class="m-lbl">Бюджет</div></div><div class="metric"><div class="m-val">2 073</div><div class="m-lbl">Заявок</div></div><div class="metric"><div class="m-val">$2.34</div><div class="m-lbl">Ціна заявки</div></div><div class="metric"><div class="m-val">2181%</div><div class="m-lbl">ROAS</div></div><div class="metric wide"><div class="m-val">265 продажів &middot; до 12/день на піку</div><div class="m-lbl">Динаміка продажів</div></div></div></div>
+    <div class="featured-card"><span class="card-niche purple">Онлайн-освіта</span><div><div class="big-num">$118 650 <span>продажів</span></div><h3 style="margin-top:10px">EXPERT — курси психології</h3></div><p class="card-desc">6 країн, тільки Instagram. Унікальні оффери під кожен сегмент аудиторії.</p><div class="metrics"><div class="metric"><div class="m-val">$6 887</div><div class="m-lbl">Бюджет</div></div><div class="metric"><div class="m-val">1 632</div><div class="m-lbl">Заявок</div></div><div class="metric"><div class="m-val">$2.84</div><div class="m-lbl">Ціна заявки</div></div><div class="metric"><div class="m-val">1723%</div><div class="m-lbl">ROAS</div></div><div class="metric wide"><div class="m-val">339 продажів &middot; Чек $350</div><div class="m-lbl">Підсумок кампанії</div></div></div></div>
+    <div class="featured-card"><span class="card-niche blue">Нерухомість</span><div><div class="big-num">$300 000 <span>угода</span></div><h3 style="margin-top:10px">Нерухомість в Дубаї — закрита угода</h3></div><p class="card-desc">Таргет на UK, Германія, США, Австралія. Тест 4 стратегій: WhatsApp, квіз, лід-форма, форум.</p><div class="metrics"><div class="metric"><div class="m-val">$858</div><div class="m-lbl">Витрачено</div></div><div class="metric"><div class="m-val">39</div><div class="m-lbl">Теплих лідів</div></div><div class="metric"><div class="m-val">$22</div><div class="m-lbl">Ціна цільового ліда</div></div><div class="metric"><div class="m-val">55 848</div><div class="m-lbl">Охоплено людей</div></div></div></div>
+    <div class="featured-card"><span class="card-niche">Бренд / Б'юті</span><div><div class="big-num">$200k+ <span>бюджет</span></div><h3 style="margin-top:10px">STALEKS — міжнародний бренд манікюрних інструментів</h3></div><p class="card-desc">7 ринків. 4 портрети ЦА, UGC-відео, реклама каталогу, продажі через Direct.</p><div class="metrics"><div class="metric"><div class="m-val">500+</div><div class="m-lbl">Запущено кампаній</div></div><div class="metric"><div class="m-val">7</div><div class="m-lbl">Ринків</div></div><div class="metric wide"><div class="m-val">$200 000+ відкручено</div><div class="m-lbl">Загальний рекламний бюджет</div></div></div></div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">&#128194; Всі кейси</h2>
+  <div class="grid">
+    <div class="card"><span class="card-niche green">Меблі</span><h3>153 ліди для меблевої компанії за 1 місяць</h3><p class="card-desc">Квіз-сайт + динамічний ремаркетинг. Виробник корпусних меблів 20+ років на ринку.</p><div class="metrics"><div class="metric"><div class="m-val">$842</div><div class="m-lbl">Бюджет</div></div><div class="metric"><div class="m-val">153</div><div class="m-lbl">Лідів</div></div><div class="metric"><div class="m-val">$5.5</div><div class="m-lbl">Ціна ліда</div></div><div class="metric"><div class="m-val">6.67%</div><div class="m-lbl">CTR</div></div></div></div>
+    <div class="card"><span class="card-niche yellow">Авто-товари</span><h3>492 000 грн на автомобільних ароматизаторах</h3><p class="card-desc">Sold out залежалого товару через онлайн. Продажі через лендінги.</p><div class="metrics"><div class="metric"><div class="m-val">$2 176</div><div class="m-lbl">Бюджет</div></div><div class="metric"><div class="m-val">966</div><div class="m-lbl">Заявок</div></div><div class="metric"><div class="m-val">$2.98</div><div class="m-lbl">Ціна заявки</div></div><div class="metric"><div class="m-val">492K грн</div><div class="m-lbl">Продано</div></div></div></div>
+    <div class="card"><span class="card-niche green">Квіти</span><h3>378 заявок для квіткового магазину</h3><p class="card-desc">Тест доставки. Instagram, ціль "Повідомлення". 198 продажів на суму 250K+ грн.</p><div class="metrics"><div class="metric"><div class="m-val">32 500 грн</div><div class="m-lbl">Бюджет</div></div><div class="metric"><div class="m-val">378</div><div class="m-lbl">Заявок</div></div><div class="metric"><div class="m-val">86 грн</div><div class="m-lbl">Ціна заявки</div></div><div class="metric"><div class="m-val">250K+ грн</div><div class="m-lbl">Зароблено</div></div></div></div>
+    <div class="card"><span class="card-niche blue">Клінінг / Ізраїль</span><h3>Запуск реклами для клінінгу Tamnush в Ізраїлі</h3><p class="card-desc">Набір клінерів. 5 кампаній трьома мовами. Лід-форми + конверсія.</p><div class="metrics"><div class="metric"><div class="m-val">2 851 &#8362;</div><div class="m-lbl">Бюджет</div></div><div class="metric"><div class="m-val">38</div><div class="m-lbl">Заявок</div></div><div class="metric"><div class="m-val">44 &#8362;</div><div class="m-lbl">Ціна ліда</div></div><div class="metric"><div class="m-val">49 днів</div><div class="m-lbl">До результату</div></div></div></div>
+    <div class="card"><span class="card-niche">SEO / США</span><h3>SEO просування клінінгу Goldmillio в США</h3><p class="card-desc">ТОП Google Maps в Cape Coral, FL. Локальне SEO з нуля за 6 місяців.</p><div class="metrics"><div class="metric wide"><div class="m-val">ТОП Google Maps</div><div class="m-lbl">По основному ключовому запиту</div></div><div class="metric wide"><div class="m-val">3 місяці до перших клієнтів</div><div class="m-lbl">№1 зростаюча клінінг-компанія у Cape Coral</div></div></div></div>
+    <div class="card"><span class="card-niche blue">Нерухомість / Дубай</span><h3>456 заявок за 7 місяців — Нерухомість Дубай</h3><p class="card-desc">Довгострокова кампанія. Міжнародна аудиторія.</p><div class="metrics"><div class="metric"><div class="m-val">456</div><div class="m-lbl">Заявок</div></div><div class="metric"><div class="m-val">$14</div><div class="m-lbl">Ціна заявки</div></div><div class="metric"><div class="m-val">7 міс.</div><div class="m-lbl">Тривалість</div></div><div class="metric"><div class="m-val">International</div><div class="m-lbl">Ринок</div></div></div></div>
+    <div class="card"><span class="card-niche green">Медицина</span><h3>Медична клініка — 580 лідів по 57 грн</h3><p class="card-desc">Масштабна кампанія з низькою ціною ліда в медичній ніші.</p><div class="metrics"><div class="metric"><div class="m-val">580</div><div class="m-lbl">Лідів</div></div><div class="metric"><div class="m-val">57 грн</div><div class="m-lbl">Ціна ліда</div></div></div></div>
+    <div class="card"><span class="card-niche purple">Стоматологія</span><h3>Стоматологія — імплантація зубів</h3><p class="card-desc">Таргет для стоматологічної клініки. Дорогий чек, складна аудиторія.</p><div class="metrics"><div class="metric wide"><div class="m-val">Медична ніша</div><div class="m-lbl">FB / Instagram Ads</div></div></div></div>
+    <div class="card"><span class="card-niche yellow">Клінінг</span><h3>Таргет Клінінг — 51 замовлення/місяць</h3><p class="card-desc">Стабільний потік замовлень для клінінгової компанії.</p><div class="metrics"><div class="metric"><div class="m-val">51</div><div class="m-lbl">Замовлень/міс</div></div><div class="metric wide"><div class="m-val">Стабільний потік</div><div class="m-lbl">FB / Instagram</div></div></div></div>
+    <div class="card"><span class="card-niche yellow">Детейлінг</span><h3>ROI 328% для детейлінг-студії за тиждень</h3><p class="card-desc">Швидкий результат у ніші авто-детейлінгу. 79 заявок по $1.30.</p><div class="metrics"><div class="metric"><div class="m-val">328%</div><div class="m-lbl">ROI</div></div><div class="metric"><div class="m-val">79</div><div class="m-lbl">Заявок</div></div><div class="metric"><div class="m-val">$1.30</div><div class="m-lbl">Ціна заявки</div></div><div class="metric"><div class="m-val">1 тиждень</div><div class="m-lbl">До результату</div></div></div></div>
+    <div class="card"><span class="card-niche green">E-Learning</span><h3>Школа іноземних мов — заявки до $1</h3><p class="card-desc">Таргет для онлайн-школи мов. Надзвичайно низька вартість ліда.</p><div class="metrics"><div class="metric"><div class="m-val">&lt;$1</div><div class="m-lbl">Ціна заявки</div></div><div class="metric wide"><div class="m-val">Онлайн-освіта &middot; FB/Instagram</div><div class="m-lbl">Міжнародна аудиторія</div></div></div></div>
+    <div class="card"><span class="card-niche blue">Нерухомість</span><h3>148 лідів для рієлтора в Дубаї</h3><p class="card-desc">Генерація лідів для рієлтора на міжнародному ринку нерухомості Дубаю.</p><div class="metrics"><div class="metric"><div class="m-val">148</div><div class="m-lbl">Лідів</div></div><div class="metric wide"><div class="m-val">Дубай &middot; Преміум-сегмент</div><div class="m-lbl">Міжнародний таргет</div></div></div></div>
+    <div class="card"><span class="card-niche">Меблі</span><h3>Меблеве виробництво — просування з нуля</h3><p class="card-desc">Просування меблевого виробника через Facebook Ads від нуля до продажів.</p><div class="metrics"><div class="metric wide"><div class="m-val">З нуля до продажів</div><div class="m-lbl">Facebook Ads</div></div></div></div>
+    <div class="card"><span class="card-niche blue">Міграційний бізнес</span><h3>Просування іміграційного агентства</h3><p class="card-desc">Комплексне SMM та таргет для агентства міграційних послуг.</p><div class="metrics"><div class="metric wide"><div class="m-val">SMM + Таргет</div><div class="m-lbl">Міжнародна аудиторія</div></div></div></div>
+    <div class="card"><span class="card-niche">Фітнес</span><h3>Фітнес клуб у Києві</h3><p class="card-desc">Залучення нових членів клубу через таргетовану рекламу FB/Instagram.</p><div class="metrics"><div class="metric wide"><div class="m-val">Локальний бізнес &middot; Київ</div><div class="m-lbl">Таргет FB/Instagram</div></div></div></div>
+    <div class="card"><span class="card-niche green">Ресторан</span><h3>Fishport — доставка суші та піци</h3><p class="card-desc">Таргетована реклама для служби доставки їжі. Локальний ринок.</p><div class="metrics"><div class="metric wide"><div class="m-val">Ресторанна ніша</div><div class="m-lbl">Таргет FB/Instagram</div></div></div></div>
+    <div class="card"><span class="card-niche blue">Жіночий одяг</span><h3>Бренд жіночого одягу та жіночої білизни</h3><p class="card-desc">E-commerce просування модного бренду та ніші жіночої білизни.</p><div class="metrics"><div class="metric wide"><div class="m-val">E-commerce / Fashion</div><div class="m-lbl">Meta Ads</div></div></div></div>
+    <div class="card"><span class="card-niche purple">Б'юті</span><h3>Перманентний макіяж</h3><p class="card-desc">Таргет для майстра перманентного макіяжу. Ніша б'юті-послуг.</p><div class="metrics"><div class="metric wide"><div class="m-val">Б'юті ніша</div><div class="m-lbl">FB / Instagram</div></div></div></div>
+    <div class="card"><span class="card-niche green">FoodTech</span><h3>Доставка здорового харчування</h3><p class="card-desc">Залучення замовлень для сервісу доставки здорового харчування.</p><div class="metrics"><div class="metric wide"><div class="m-val">FoodTech</div><div class="m-lbl">Meta Ads</div></div></div></div>
+    <div class="card"><span class="card-niche">Чани і лазні</span><h3>Кейс: Чани та баня</h3><p class="card-desc">Таргет для ніші банних комплексів і чанів.</p><div class="metrics"><div class="metric wide"><div class="m-val">Локальний бізнес</div><div class="m-lbl">FB / Instagram</div></div></div></div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">&#9889; Послуги</h2>
+  <div class="services">
+    <div class="srv"><div class="srv-icon">&#127919;</div><h4>Таргетована реклама</h4><p>Facebook &amp; Instagram Ads. Від стратегії до масштабування.</p></div>
+    <div class="srv"><div class="srv-icon">&#128269;</div><h4>SEO просування</h4><p>Локальне SEO, Google Maps, органічний трафік для бізнесу.</p></div>
+    <div class="srv"><div class="srv-icon">&#127758;</div><h4>Міжнародний трафік</h4><p>США, Європа, ОАЕ, Ізраїль та інші ринки.</p></div>
+    <div class="srv"><div class="srv-icon">&#128202;</div><h4>Аналітика та стратегія</h4><p>Аналіз ЦА, сегментація, розробка офферів та гіпотез.</p></div>
+    <div class="srv"><div class="srv-icon">&#127912;</div><h4>Креативи та банери</h4><p>Банери, відеокреативи, UGC-контент.</p></div>
+    <div class="srv"><div class="srv-icon">&#128640;</div><h4>Запуск з нуля</h4><p>Повний цикл: від аналізу ніші до стабільного потоку лідів.</p></div>
+  </div>
+</section>
+<div style="padding:0 20px">
+  <div class="cta-section">
+    <h2>Готові до <span style="color:var(--accent)">результатів</span>?</h2>
+    <p>Обговоримо вашу нішу, бюджет та цілі — і побудуємо стратегію, що працює.</p>
+    <a href="https://t.me/dubyaga_ilya" target="_blank" rel="noopener" class="btn">Зв'язатися зі мною</a>
+  </div>
+</div>
+<footer><p>Портфоліо таргетолога &middot; 40+ кейсів &middot; Таргет / SEO / Стратегія</p></footer>
+</body>
+</html>
